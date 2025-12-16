@@ -1,0 +1,45 @@
+<h2>Student CRUD</h2>
+<a href="/logout">Logout</a>
+<hr />
+
+<h3>Add Student</h3>
+<form action="/students" method="POST">
+    <input type="text" name="name" placeholder="Name" required />
+    <input type="number" name="age" placeholder="Age" required />
+
+    <select name="course" required>
+        <option value="">Select Course</option>
+        <option value="BSIT">BSIT</option>
+        <option value="BSCE">BSCE</option>
+        <option value="BSED">BSED</option>
+    </select>
+
+    
+    <button type="submit">Add</button>
+</form>
+
+<hr />
+
+<h3>Student List</h3>
+<% students.forEach(s => { %>
+    <div style="border:1px ">
+        <form action="/students/edit/<%= s._id %>" method="POST">
+            <input type="text" name="name" value="<%= s.name %>" required />
+
+            <select name="course">
+                <option value="BSIT" <%= s.course === 'BSIT' ? 'selected' : '' %>>BSIT</option>
+                <option value="BSCE" <%= s.course === 'BSCE' ? 'selected' : '' %>>BSCE</option>
+                <option value="BSED" <%= s.course === 'BSED' ? 'selected' : '' %>>BSED</option>
+            </select>
+
+            <input type="number" name="age" value="<%= s.age %>" required />
+            <button type="submit">Update</button>
+        </form>
+
+        <p>Created At: <%= s.createdAt.toLocaleString() %></p>
+
+        <form action="/students/delete/<%= s._id %>" method="POST">
+            <button type="submit">Delete</button>
+        </form>
+    </div>
+<% }) %>
